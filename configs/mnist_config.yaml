@@ -1,0 +1,52 @@
+hydra:
+  run:
+    dir: .
+
+common:
+  user_dir: fairseq_mnist
+  log_format: tqdm
+  log_interval: 50
+  seed: 1
+
+checkpoint:
+  save_dir: outputs/mnist1
+
+task:
+  _name: mnist_task             
+  data: data              
+  val_fraction: 0.1667  
+  split_seed: 1                
+  download: false         
+
+dataset:
+  batch_size: 128             
+  num_workers: 1
+  train_subset: train
+  valid_subset: valid
+  skip_invalid_size_inputs_valid_test: true
+
+optimization:
+  max_epoch: 3                 
+  lr: [0.001]                    
+  update_freq: [1]
+
+optimizer:
+  _name: adam                    
+  adam_betas: (0.9, 0.999)
+  adam_eps: 1e-08
+  weight_decay: 0.0
+
+lr_scheduler:
+  _name: fixed
+  lr: [0.001]                 
+
+distributed_training:
+  distributed_world_size: 1    
+  ddp_backend: pytorch_ddp
+
+criterion:
+  _name: mnist_cross_entropy    
+model:
+  _name: mnist_cnn   
+  base_layers: 0
+  base_sublayers: 0              
